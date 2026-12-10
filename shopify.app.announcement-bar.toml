@@ -1,6 +1,6 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "0f07dec483d4fd589e8faf5e7550b11f"
+client_id = "07a12f8b0f39d7adfbc32989ab8e0f07"
 name = "Announcement Bar"
 application_url = "https://announcementbar.online"
 embedded = true
