@@ -1,11 +1,10 @@
 ﻿import { useState, useEffect } from "react";
-import { json } from "@remix-run/node";
 import {
   useLoaderData,
   useActionData,
   useSubmit,
   useNavigation,
-} from "@remix-run/react";
+} from "react-router";
 import {
   Page,
   Layout,
@@ -122,11 +121,11 @@ export const loader = async ({ request }) => {
     console.error("Failed to load announcement bar settings:", error);
   }
 
-  return json({
+  return {
     shop: session.shop,
     settings: savedSettings,
     products,
-  });
+  };
 };
 
 export const action = async ({ request }) => {
@@ -149,10 +148,7 @@ export const action = async ({ request }) => {
     const ownerId = installData?.data?.currentAppInstallation?.id;
 
     if (!ownerId) {
-      return json(
-        { ok: false, error: "Unable to resolve app installation ID." },
-        { status: 500 }
-      );
+      return { ok: false, error: "Unable to resolve app installation ID." };
     }
 
     const mutationRes = await admin.graphql(
@@ -192,19 +188,13 @@ export const action = async ({ request }) => {
       mutationData?.data?.metafieldsSet?.userErrors || [];
 
     if (userErrors.length > 0) {
-      return json(
-        { ok: false, error: userErrors[0].message },
-        { status: 400 }
-      );
+      return { ok: false, error: userErrors[0].message };
     }
 
-    return json({ ok: true });
+    return { ok: true };
   } catch (error) {
     console.error("Failed to save settings:", error);
-    return json(
-      { ok: false, error: "Failed to save settings. Please try again." },
-      { status: 500 }
-    );
+    return { ok: false, error: "Failed to save settings. Please try again." };
   }
 };
 
