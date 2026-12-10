@@ -25,8 +25,8 @@ import { authenticate } from "../shopify.server";
 
 const DEFAULT_SETTINGS = {
   active: true,
-  message: "🎉 Free worldwide shipping on all orders over $50!",
-  ctaText: "Shop Now",
+  message: "Welcome to our store! Discover our latest collection.",
+  ctaText: "Explore",
   linkType: "custom",
   selectedProductHandle: "",
   linkUrl: "/collections/all",
@@ -69,6 +69,13 @@ const COLOR_PRESETS = [
     btnBgColor: "#78350f",
     btnTextColor: "#ffffff",
   },
+];
+
+const COLOR_FIELDS = [
+  { key: "bgColor", label: "Background color" },
+  { key: "textColor", label: "Text color" },
+  { key: "btnBgColor", label: "Button background" },
+  { key: "btnTextColor", label: "Button text color" },
 ];
 
 export const loader = async ({ request }) => {
@@ -439,7 +446,7 @@ export default function AnnouncementBarAdmin() {
                   label="Announcement text"
                   value={form.message}
                   onChange={(val) => updateField("message", val)}
-                  placeholder="e.g. Free shipping on orders over $50!"
+                  placeholder="e.g. Welcome to our store!"
                   autoComplete="off"
                 />
 
@@ -492,7 +499,7 @@ export default function AnnouncementBarAdmin() {
                       label="Button label (optional)"
                       value={form.ctaText}
                       onChange={(val) => updateField("ctaText", val)}
-                      placeholder="e.g. Shop Now"
+                      placeholder="e.g. Explore"
                       helpText="Leave blank to make the entire announcement text clickable."
                       autoComplete="off"
                     />
@@ -550,107 +557,59 @@ export default function AnnouncementBarAdmin() {
 
                 <Divider />
 
-                <InlineStack align="space-between" blockAlign="center">
-                  <Text as="span" variant="bodyMd">
-                    Background color
-                  </Text>
-                  <InlineStack gap="200" blockAlign="center">
-                    <input
-                      type="color"
-                      value={form.bgColor}
-                      onChange={(e) => updateField("bgColor", e.target.value)}
+                <BlockStack gap="300">
+                  {COLOR_FIELDS.map(({ key, label }) => (
+                    <div
+                      key={key}
                       style={{
-                        width: "32px",
-                        height: "32px",
-                        border: "1px solid #d1d5db",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        padding: "2px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "12px",
                       }}
-                    />
-                    <Text as="span" variant="bodySm" tone="subdued">
-                      {form.bgColor}
-                    </Text>
-                  </InlineStack>
-                </InlineStack>
-
-                <InlineStack align="space-between" blockAlign="center">
-                  <Text as="span" variant="bodyMd">
-                    Text color
-                  </Text>
-                  <InlineStack gap="200" blockAlign="center">
-                    <input
-                      type="color"
-                      value={form.textColor}
-                      onChange={(e) =>
-                        updateField("textColor", e.target.value)
-                      }
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        border: "1px solid #d1d5db",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        padding: "2px",
-                      }}
-                    />
-                    <Text as="span" variant="bodySm" tone="subdued">
-                      {form.textColor}
-                    </Text>
-                  </InlineStack>
-                </InlineStack>
-
-                <InlineStack align="space-between" blockAlign="center">
-                  <Text as="span" variant="bodyMd">
-                    Button background
-                  </Text>
-                  <InlineStack gap="200" blockAlign="center">
-                    <input
-                      type="color"
-                      value={form.btnBgColor}
-                      onChange={(e) =>
-                        updateField("btnBgColor", e.target.value)
-                      }
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        border: "1px solid #d1d5db",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        padding: "2px",
-                      }}
-                    />
-                    <Text as="span" variant="bodySm" tone="subdued">
-                      {form.btnBgColor}
-                    </Text>
-                  </InlineStack>
-                </InlineStack>
-
-                <InlineStack align="space-between" blockAlign="center">
-                  <Text as="span" variant="bodyMd">
-                    Button text color
-                  </Text>
-                  <InlineStack gap="200" blockAlign="center">
-                    <input
-                      type="color"
-                      value={form.btnTextColor}
-                      onChange={(e) =>
-                        updateField("btnTextColor", e.target.value)
-                      }
-                      style={{
-                        width: "32px",
-                        height: "32px",
-                        border: "1px solid #d1d5db",
-                        borderRadius: "6px",
-                        cursor: "pointer",
-                        padding: "2px",
-                      }}
-                    />
-                    <Text as="span" variant="bodySm" tone="subdued">
-                      {form.btnTextColor}
-                    </Text>
-                  </InlineStack>
-                </InlineStack>
+                    >
+                      <Text as="span" variant="bodyMd">
+                        {label}
+                      </Text>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "10px",
+                          width: "112px",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <input
+                          type="color"
+                          value={form[key]}
+                          onChange={(e) => updateField(key, e.target.value)}
+                          style={{
+                            width: "32px",
+                            height: "32px",
+                            border: "1px solid #d1d5db",
+                            borderRadius: "6px",
+                            cursor: "pointer",
+                            padding: "2px",
+                            backgroundColor: "#ffffff",
+                            flexShrink: 0,
+                          }}
+                        />
+                        <span
+                          style={{
+                            fontFamily:
+                              "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                            fontSize: "13px",
+                            color: "#6b7280",
+                            textTransform: "lowercase",
+                          }}
+                        >
+                          {form[key]}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </BlockStack>
 
                 <Select
                   label="Font size"
