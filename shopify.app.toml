@@ -1,6 +1,4 @@
-# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
-
-client_id = "07a12f8b0f39d7adfbc32989ab8e0f07"
+client_id = "6a5d69fcda7352e82640cc657fa75d90"
 name = "Announcement Bar"
 application_url = "https://announcementbar.online"
 embedded = true
@@ -9,7 +7,6 @@ embedded = true
 api_version = "2027-01"
 
 [access_scopes]
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "read_products"
 
 [auth]
