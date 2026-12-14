@@ -1,78 +1,93 @@
-export const meta = () => {
-  return [
-    { title: "Privacy Policy - Product Page Countdown Timer" },
-    { name: "description", content: "Privacy Policy for Product Page Countdown Timer Shopify App" },
-  ];
-};
-
 export default function PrivacyPolicy() {
   return (
-    <div style={{ maxWidth: "820px", margin: "40px auto", padding: "32px 24px", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", lineHeight: "1.7", color: "#1f2937", backgroundColor: "#ffffff" }}>
-      <h1 style={{ fontSize: "28px", fontWeight: "700", marginBottom: "8px", color: "#111827" }}>
-        Privacy Policy
+    <main
+      style={{
+        maxWidth: "800px",
+        margin: "40px auto",
+        padding: "0 20px",
+        fontFamily:
+          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        lineHeight: 1.6,
+        color: "#1f2937",
+      }}
+    >
+      <h1 style={{ fontSize: "28px", marginBottom: "8px" }}>
+        Privacy Policy for Velo Announcement Bar
       </h1>
-      <p style={{ fontSize: "14px", color: "#6b7280", marginBottom: "28px" }}>
-        Last updated: November 2026 | App: <strong>Product Page Countdown Timer</strong>
+      <p style={{ color: "#6b7280", marginBottom: "24px" }}>
+        Effective Date: December 2026
       </p>
 
-      <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", fontWeight: "600", marginBottom: "8px", color: "#111827" }}>
-          1. Overview
-        </h2>
+      <section style={{ marginBottom: "20px" }}>
+        <h2 style={{ fontSize: "18px" }}>1. Overview</h2>
         <p>
-          Product Page Countdown Timer ("the App") provides customizable urgency countdown timer cards displayed above product titles on Shopify storefronts. This Privacy Policy describes how information is accessed, used, and protected when merchants install and use the App.
+          Velo Announcement Bar (&quot;the App&quot;) provides customizable
+          announcement bars for Shopify stores. This Privacy Policy describes
+          how information is collected, used, and protected when you install or
+          use the App.
         </p>
       </section>
 
-      <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", fontWeight: "600", marginBottom: "8px", color: "#111827" }}>
-          2. Information We Access & Use
-        </h2>
+      <section style={{ marginBottom: "20px" }}>
+        <h2 style={{ fontSize: "18px" }}>2. Information We Collect</h2>
         <p>
-          When you install the App, we are automatically able to access certain types of information from your Shopify account solely to operate the App:
+          When you install the App, we access only the minimum Shopify store
+          data required to operate the service:
         </p>
-        <ul style={{ paddingLeft: "20px", marginTop: "8px" }}>
+        <ul>
           <li>
-            <strong>Store & Authentication Data:</strong> Shop domain, access token, and app installation settings stored securely in Shopify App Metafields to render your configured countdown timer.
+            <strong>Store Information:</strong> Your Shopify shop domain,
+            store email, and theme/metafield configurations needed to display
+            your announcement bar.
           </li>
           <li>
-            <strong>Product Information (<code>read_products</code>):</strong> Basic product details (such as product titles, images, and prices) are read exclusively to populate the live storefront preview inside your App dashboard. We do not modify, sell, or permanently store your product catalog on external servers.
+            <strong>Product &amp; Collection Metadata:</strong> Read-only
+            access to product and collection details (<code>read_products</code>)
+            so you can link announcement bar buttons to store pages.
           </li>
           <li>
-            <strong>Storefront Visitors:</strong> The App does not collect, track, or store personally identifiable information (PII), cookies, or payment details from your store's customers.
+            <strong>Storefront Visitors:</strong> The App does not collect,
+            store, or track personal information or cookies from your
+            storefront customers.
           </li>
         </ul>
       </section>
 
-      <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", fontWeight: "600", marginBottom: "8px", color: "#111827" }}>
-          3. Data Sharing & Retention
-        </h2>
+      <section style={{ marginBottom: "20px" }}>
+        <h2 style={{ fontSize: "18px" }}>3. How We Use Information</h2>
         <p>
-          We never sell, rent, or trade merchant or customer data to third parties. Configuration settings remain stored within your Shopify store's app metafields while the App is installed. Upon uninstalling the App, all associated session tokens are promptly deleted in compliance with Shopify's mandatory data protection webhooks.
+          Collected data is used strictly to render your announcement bar on
+          your storefront, save your customization settings, and provide
+          technical support. We never sell, rent, or share merchant data with
+          third parties for advertising.
         </p>
       </section>
 
-      <section style={{ marginBottom: "24px" }}>
-        <h2 style={{ fontSize: "18px", fontWeight: "600", marginBottom: "8px", color: "#111827" }}>
-          4. GDPR & CCPA Compliance
+      <section style={{ marginBottom: "20px" }}>
+        <h2 style={{ fontSize: "18px" }}>
+          4. Data Retention &amp; GDPR Compliance
         </h2>
         <p>
-          If you or your customers are residents of the European Economic Area (EEA) or California, you have the right to access, correct, or request deletion of your personal data. Because the App does not store customer personal data, any mandatory Shopify data erasure requests are automatically fulfilled.
+          We retain your app configuration only while the App remains
+          installed on your store. Upon uninstallation, or upon receiving
+          mandatory Shopify compliance webhooks (<code>shop/redact</code>,{" "}
+          <code>customers/redact</code>, and{" "}
+          <code>customers/data_request</code>), all associated store records
+          are permanently deleted within 48 hours.
         </p>
       </section>
 
       <section>
-        <h2 style={{ fontSize: "18px", fontWeight: "600", marginBottom: "8px", color: "#111827" }}>
-          5. Contact Us
-        </h2>
+        <h2 style={{ fontSize: "18px" }}>5. Contact Us</h2>
         <p>
-          For questions regarding this Privacy Policy or data privacy practices, please contact our support team at:{" "}
-          <a href="mailto:support@williamscookstools.com" style={{ color: "#2563eb", textDecoration: "underline" }}>
-            support@williamscookstools.com
+          If you have questions about this Privacy Policy or your data,
+          contact us at{" "}
+          <a href="mailto:RomyGilbert6090@outlook.com">
+            support@announcementbar.online
           </a>
+          .
         </p>
       </section>
-    </div>
+    </main>
   );
 }
